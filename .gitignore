@@ -1,2 +1,15 @@
 .DS_Store
 .codex/
+project.config.yaml
+assets/plugins/*.zip
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/ai1wm-backups/
+wp-content/plugins/elementor/
+wp-content/plugins/elementor-pro/
+wp-content/plugins/acf-pro/
+wp-content/plugins/borlabs-cookie/
+wp-content/themes/hello-elementor/
+.ddev/.importdb*
+.ddev/.importdb/

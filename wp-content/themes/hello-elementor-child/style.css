@@ -1,0 +1,52 @@
+/*
+Theme Name: Hello Elementor Child
+Theme URI: https://github.com/elementor/hello-theme-child
+Description: Starter Child Theme fuer WordPress-/Elementor-Projekte.
+Author: lunik2
+Template: hello-elementor
+Version: 0.1.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: hello-elementor-child
+*/
+
+:root {
+  --starter-color-primary: #1f3a8a;
+  --starter-color-accent: #0f766e;
+  --starter-color-text: #0f172a;
+  --starter-color-muted: #64748b;
+  --starter-color-surface: #f8fafc;
+  --starter-radius: 24px;
+  --starter-content-width: 1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--starter-color-text);
+  background: var(--starter-color-surface);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.site-main,
+.site-content,
+.content-area,
+.elementor-location-single {
+  min-height: 60vh;
+}
+
+.starter-shell {
+  position: relative;
+}
+
+.starter-container {
+  width: min(calc(100% - 2rem), var(--starter-content-width));
+  margin: 0 auto;
+}
+
+.starter-section {
+  margin-bottom: 1.5rem;
+}

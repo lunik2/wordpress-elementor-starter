@@ -1,0 +1,47 @@
+project_name: customer-project
+site_title: Customer Project
+site_url: https://customer-project.ddev.site
+locale: de_AT
+project_type: clickdummy
+target_hosting: mittwald
+timezone: Europe/Vienna
+
+admin_user: admin
+admin_password: change-me-now
+admin_email: admin@example.test
+
+theme:
+  parent_theme_slug: hello-elementor
+  child_theme_slug: hello-elementor-child
+
+plugins:
+  install:
+    - elementor
+    - disable-gutenberg
+    - post-duplicator
+    - svg-support
+    - autodescription
+    - all-in-one-wp-security-and-firewall
+    - updraftplus
+    - wp-fastest-cache
+  manual_zip_required:
+    - acf-pro
+    - elementor-pro
+    - borlabs-cookie
+  activate:
+    - acf-pro
+    - disable-gutenberg
+    - post-duplicator
+    - elementor
+    - elementor-pro
+    - svg-support
+    - autodescription
+  install_only:
+    - all-in-one-wp-security-and-firewall
+    - updraftplus
+    - borlabs-cookie
+    - wp-fastest-cache
+
+notes:
+  - Replace site_title, site_url, admin_email and admin_password before first bootstrap run.
+  - Add premium plugin ZIP files to assets/plugins/ before running the premium install step.

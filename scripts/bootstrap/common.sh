@@ -23,9 +23,9 @@ starter_yaml_read() {
   local config_path="$1"
   local key="$2"
 
-  awk -F': *' -v key="$key" '
-    $1 == key {
-      value = $2
+  awk -v key="$key" '
+    index($0, key ":") == 1 {
+      value = substr($0, length(key) + 2)
       gsub(/^["'\'' ]+|["'\'' ]+$/, "", value)
       print value
     }
@@ -37,11 +37,11 @@ starter_yaml_read_child_key() {
   local section="$2"
   local key="$3"
 
-  awk -F': *' -v section="$section" -v key="$key" '
-    $1 == section { in_section = 1; next }
+  awk -v section="$section" -v key="$key" '
+    index($0, section ":") == 1 { in_section = 1; next }
     in_section == 1 && $0 !~ /^  / { in_section = 0 }
-    in_section == 1 && $1 ~ "  " key {
-      value = $2
+    in_section == 1 && index($0, "  " key ":") == 1 {
+      value = substr($0, length(key) + 5)
       gsub(/^["'\'' ]+|["'\'' ]+$/, "", value)
       print value
     }
@@ -54,7 +54,7 @@ starter_yaml_read_list() {
   local list_key="$3"
 
   awk -v section="$section" -v list_key="$list_key" '
-    $0 ~ "^" section ":" { in_section = 1; next }
+    index($0, section ":") == 1 { in_section = 1; next }
     in_section == 1 && $0 !~ /^  / { in_section = 0 }
     in_section == 1 && $0 ~ "^  " list_key ":" { in_list = 1; next }
     in_list == 1 && $0 !~ /^    - / { in_list = 0 }
@@ -65,4 +65,18 @@ starter_yaml_read_list() {
       print item
     }
   ' "$config_path"
+}
+
+starter_load_list_into_array() {
+  local config_path="$1"
+  local section="$2"
+  local list_key="$3"
+  local array_name="$4"
+  local item
+
+  eval "$array_name=()"
+
+  while IFS= read -r item; do
+    eval "$array_name+=(\"\$item\")"
+  done < <(starter_yaml_read_list "$config_path" "$section" "$list_key")
 }

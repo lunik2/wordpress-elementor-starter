@@ -11,8 +11,8 @@ source "$ROOT_DIR/scripts/bootstrap/common.sh"
 starter_assert_config "$CONFIG_PATH"
 starter_require_ddev
 
-mapfile -t ACTIVATE_PLUGINS < <(starter_yaml_read_list "$CONFIG_PATH" "plugins" "activate")
-mapfile -t INSTALL_ONLY_PLUGINS < <(starter_yaml_read_list "$CONFIG_PATH" "plugins" "install_only")
+starter_load_list_into_array "$CONFIG_PATH" "plugins" "activate" "ACTIVATE_PLUGINS"
+starter_load_list_into_array "$CONFIG_PATH" "plugins" "install_only" "INSTALL_ONLY_PLUGINS"
 CHILD_THEME="$(starter_yaml_read_child_key "$CONFIG_PATH" "theme" "child_theme_slug")"
 PARENT_THEME="$(starter_yaml_read_child_key "$CONFIG_PATH" "theme" "parent_theme_slug")"
 

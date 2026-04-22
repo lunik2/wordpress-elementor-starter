@@ -25,6 +25,11 @@ if [[ -z "$SITE_TITLE" || -z "$SITE_URL" || -z "$LOCALE" || -z "$TIMEZONE" || -z
   exit 1
 fi
 
+if [[ ! -f "$ROOT_DIR/wp-load.php" ]]; then
+  echo "Downloading WordPress core ..."
+  ddev wp core download --locale="$LOCALE"
+fi
+
 if ! ddev wp core is-installed >/dev/null 2>&1; then
   echo "Installing WordPress ..."
   ddev wp core install \

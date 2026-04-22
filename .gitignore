@@ -13,3 +13,7 @@ wp-content/plugins/borlabs-cookie/
 wp-content/themes/hello-elementor/
 .ddev/.importdb*
 .ddev/.importdb/
+.ddev/.dbimageBuild/
+.ddev/.webimageBuild/
+.ddev/.ddev-docker-compose-base.yaml
+.ddev/.ddev-docker-compose-full.yaml

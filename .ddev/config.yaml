@@ -11,6 +11,7 @@ database:
   version: "8.0"
 use_dns_when_possible: true
 composer_version: "2"
+performance_mode: "none"
 web_environment:
   - WP_ENVIRONMENT_TYPE=local
   - WP_DEVELOPMENT_MODE=theme,plugin

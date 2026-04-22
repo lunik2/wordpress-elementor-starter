@@ -38,6 +38,7 @@ Ziel:
 - [MITTWALD_STAGING_AND_DEPLOYMENT.md](/Users/lummerra/Documents/Playground/MITTWALD_STAGING_AND_DEPLOYMENT.md:1)
 - [PLUGIN_AND_ACTIVATION_POLICY.md](/Users/lummerra/Documents/Playground/PLUGIN_AND_ACTIVATION_POLICY.md:1)
 - [STARTER_BOOTSTRAP_WORKFLOW.md](/Users/lummerra/Documents/Playground/STARTER_BOOTSTRAP_WORKFLOW.md:1)
+- [DDEV_SETUP_MACOS.md](/Users/lummerra/Documents/Playground/DDEV_SETUP_MACOS.md:1)
 
 ## Hinweis zum aktuellen Stand
 

@@ -12,8 +12,8 @@ source "$ROOT_DIR/scripts/bootstrap/common.sh"
 starter_assert_config "$CONFIG_PATH"
 starter_require_ddev
 
-mapfile -t PUBLIC_PLUGINS < <(starter_yaml_read_list "$CONFIG_PATH" "plugins" "install")
-mapfile -t PREMIUM_PLUGIN_ZIPS < <(starter_yaml_read_list "$CONFIG_PATH" "plugins" "manual_zip_required")
+starter_load_list_into_array "$CONFIG_PATH" "plugins" "install" "PUBLIC_PLUGINS"
+starter_load_list_into_array "$CONFIG_PATH" "plugins" "manual_zip_required" "PREMIUM_PLUGIN_ZIPS"
 PARENT_THEME="$(starter_yaml_read_child_key "$CONFIG_PATH" "theme" "parent_theme_slug")"
 
 echo "Installing public plugins from wordpress.org ..."
